@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOVA AI — Your Discord AI Assistant">
+  <meta property="og:description" content="Meet NOVA AI: an AI-powered Discord assistant. Mention NOVA and start chatting.">
+  <meta name="description" content="Meet NOVA AI, an AI-powered Discord assistant. Mention NOVA and start chatting.">
+  <title>NOVA AI — Your Discord AI Assistant</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080d1c; --panel:#101a31; --blue:#438cff; --cyan:#65d8ff; --text:#f4f7ff; --muted:#aab6d0; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); background:radial-gradient(ellipse at 50% -20%,#183b76 0,transparent 48%),var(--bg); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1100px,calc(100% - 40px)); margin:auto; }
+    header { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #ffffff12; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.08em; }
+    .mark { width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,var(--blue),#765cff);box-shadow:0 0 28px #438cff66;font-size:21px; }
+    nav { display:flex; gap:26px; color:var(--muted); font-size:14px; }
+    nav a:hover { color:white; }
+    .hero { text-align:center; padding:100px 0 86px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border:1px solid #70aaff45; border-radius:999px; background:#438cff13; color:#a9d1ff; font-size:13px; }
+    .dot { width:7px;height:7px;border-radius:50%;background:#63e6a5;box-shadow:0 0 12px #63e6a5; }
+    h1 { font-size:clamp(46px,8vw,82px); line-height:1.02; letter-spacing:-.055em; margin:24px 0 18px; }
+    .gradient { background:linear-gradient(90deg,#fff,#82caff 55%,#a99aff); -webkit-background-clip:text;background-clip:text;color:transparent; }
+    .hero p { max-width:650px; margin:0 auto; color:var(--muted); font-size:18px; line-height:1.7; }
+    .actions { display:flex; justify-content:center; gap:13px; flex-wrap:wrap; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:14px 21px; border-radius:12px; font-weight:700; font-size:14px; transition:transform .2s,filter .2s; }
+    .btn:hover { transform:translateY(-2px);filter:brightness(1.12); }
+    .primary { background:linear-gradient(110deg,#347fff,#765cff); box-shadow:0 9px 30px #438cff38; }
+    .secondary { border:1px solid #ffffff26; background:#ffffff09; }
+    .preview { width:min(620px,100%); margin:62px auto 0; padding:18px; border:1px solid #ffffff1c; border-radius:18px; background:linear-gradient(145deg,#172746dd,#0d1528dd); box-shadow:0 25px 80px #0008; text-align:left; }
+    .preview-top { display:flex; align-items:center; gap:10px; color:#c8d6f3; font-size:13px; padding-bottom:14px; border-bottom:1px solid #ffffff12; }
+    .avatar { width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#438cff,#765cff);display:grid;place-items:center;font-weight:900; }
+    .tag { margin-left:auto; color:#a8caff; font-size:11px; background:#438cff20;padding:5px 8px;border-radius:6px; }
+    .message { padding:17px 4px 3px; color:#dbe5fa; font-size:14px; line-height:1.65; }
+    .message strong { color:white; }
+    .features { padding:72px 0 84px; }
+    .section-head { text-align:center; margin-bottom:34px; }
+    h2 { font-size:clamp(29px,5vw,42px); letter-spacing:-.035em; margin:0 0 10px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { padding:25px; border:1px solid #ffffff17; border-radius:17px; background:linear-gradient(145deg,#14213b,#0d1528); }
+    .ico { width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#438cff20;color:#8fc4ff;font-size:21px;margin-bottom:18px; }
+    .card h3 { margin:0 0 9px;font-size:17px; }
+    .card p { margin:0;color:var(--muted);font-size:14px;line-height:1.65; }
+    .how { padding:10px 0 85px; }
+    .how-box { display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(110deg,#142c52,#171c3b); }
+    .how-box p { color:var(--muted);margin:7px 0 0;line-height:1.6; }
+    code { color:#a9d2ff;background:#071225;padding:5px 9px;border-radius:7px; }
+    footer { border-top:1px solid #ffffff14;padding:25px 0;color:#8795b2;font-size:13px; }
+    footer .wrap { display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap; }
+    @media(max-width:760px) { nav { gap:13px;font-size:12px; } .hero{padding:75px 0 65px}.cards{grid-template-columns:1fr}.how-box{align-items:flex-start;flex-direction:column} }
+    @media(max-width:420px) { nav a:nth-child(2){display:none}.wrap{width:min(100% - 28px,1100px)} }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#"><span class="mark">✦</span><span>NOVA AI</span></a>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#how">How to use</a><a href="#invite">Invite</a></nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="dot"></span> AI-powered Discord assistant</div>
+      <h1>Meet your new<br><span class="gradient">AI sidekick.</span></h1>
+      <p>NOVA AI brings helpful AI conversations right into your Discord server. Mention NOVA, ask a question, and get a response powered by Google Gemini.</p>
+      <div class="actions">
+        <a class="btn primary" href="#invite">Add NOVA to Discord ↗</a>
+        <a class="btn secondary" href="#features">Explore features</a>
+      </div>
+      <div class="preview" aria-label="Example NOVA AI conversation">
+        <div class="preview-top"><span class="avatar">✦</span><strong>NOVA AI</strong><span class="tag">BOT</span></div>
+        <div class="message"><strong>You:</strong> @NOVA AI What can you help me with?<br><br><strong style="color:#8fc4ff">✦ NOVA AI</strong><br>Hey! I can answer questions, explain things, brainstorm ideas, and help you learn. What would you like to explore?</div>
+      </div>
+    </section>
+
+    <section class="features wrap" id="features">
+      <div class="section-head"><h2>Meet NOVA's features</h2><p>AI assistance, right where your community chats.</p></div>
+      <div class="cards">
+        <article class="card"><div class="ico">✧</div><h3>AI-powered replies</h3><p>Get helpful, generated responses using Google's Gemini AI.</p></article>
+        <article class="card"><div class="ico">＠</div><h3>Simple to use</h3><p>Mention NOVA AI in a message to start a conversation with the bot.</p></article>
+        <article class="card"><div class="ico">⌁</div><h3>Natural chat flow</h3><p>NOVA shows a typing indicator while it prepares a response.</p></article>
+      </div>
+    </section>
+
+    <section class="how wrap" id="how">
+      <div class="how-box">
+        <div><h2>Ready to chat?</h2><p>In a server where NOVA is installed, mention <code>@NOVA AI</code> and type your message.</p></div>
+        <a class="btn primary" href="#invite">Get NOVA AI ↗</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="invite" style="text-align:center;padding:0 0 72px">
+      <h2>Bring NOVA to your server.</h2>
+      <p style="color:var(--muted);line-height:1.7">The bot invite link will be added here soon.</p>
+      <a class="btn secondary" href="https://discord.com" target="_blank" rel="noopener noreferrer">Open Discord</a>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> NOVA AI. All rights reserved.</span><span>Powered by Google Gemini</span></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
